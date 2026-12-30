@@ -1,17 +1,32 @@
-# cs340_current_emerging_trends
-Portfolio artifacts for CS 370 Current and Emerging Trends in Computer Science
-##Project: Pirate Intelligent Agent using Deep Q-Learning
+# The Maze That Fooled My Agent
 
-This repository contains my final Project Two submission for CS 370. The project focuses on reinforcement learning and neural networks by training an intelligent pirate agent to navigate a treasure maze environment.
+**Deep Q-learning · Python · TensorFlow / Keras · Policy evaluation**
 
-Files Included
+The first square I wanted to try was the one my agent kept getting wrong. I could watch the training win rate climb, reset the pirate to **(0, 0)**, and still watch it fail.
 
-* TreasureHuntGame.ipynb – Final Jupyter Notebook containing the reinforcement learning implementation and trained pirate intelligent agent.
+A training win rate tells me how often the agent won the episodes it played. My completion check asked a stricter question. Could the greedy policy reach the treasure from every valid start on this board?
 
-Reflection
+[Explore the interactive case study](docs/index.html) · [Final reflection and screenshots](cs370finalproject2SolvedReflection%20%281%29.docx) · [Milestone notebook](Mubasher_Fatima_ProjectTwoMilestone%20%282%29.ipynb)
 
-For this project, I was provided with the overall treasure maze environment, the game mechanics, and portions of the reinforcement learning framework. My responsibility was to implement and improve the intelligent pirate agent so that it could successfully learn an optimal path to the treasure. I modified and extended the training process by implementing Deep Q-Learning techniques such as experience replay, epsilon-greedy exploration, replay memory, target network synchronization, and additional training improvements. I also spent considerable time debugging the model because it initially achieved high training win rates while still failing the completion check from the default starting position. Through repeated testing, parameter tuning, and refinement, I produced a final model that successfully completed the maze from every valid starting position.
+## What changed
 
-This course reinforced that computer scientists solve complex problems by designing algorithms, building reliable software, and continually improving systems through testing and experimentation. My approach to this project involved breaking the larger problem into smaller pieces, validating each component independently, analyzing training behavior, and refining the model based on observed performance rather than assumptions. The experience demonstrated that successful artificial intelligence development depends as much on careful evaluation and debugging as it does on writing code.
+The project supplied the maze, game rules and parts of the learning framework. I worked on the agent and its training loop. I used experience replay, epsilon-greedy exploration and a periodically synchronized target network. I also used a shortest-path warm start and deliberately included the failing corner in training.
 
-As a computer scientist, I also have ethical responsibilities to both end users and the organizations that use my software. AI systems should be reliable, thoroughly tested, and evaluated fairly before deployment. Developers must ensure that intelligent systems make decisions consistently, perform safely under different conditions, and are designed to minimize unintended errors or bias. Building trustworthy AI requires transparency, careful validation, and continuous improvement to ensure that users can rely on the system’s decisions.
+For evaluation, the agent takes the highest-scoring legal action at each step. The check stops at the first failed start. I also ran the corner separately so its outcome was easy to inspect.
+
+## What the evidence supports
+
+| Record | Finding |
+| --- | --- |
+| Early notebook | A failed completion check and a partial log covering epochs 0–226 |
+| Final reflection, first screenshot | The all-start completion check returned `True` |
+| Final reflection, second screenshot | The agent reached the treasure from `(0, 0)` |
+| Independent breadth-first search | The shortest corner route takes 24 moves. One such route matches the shaded cells. |
+
+The screenshot cannot reveal repeated steps, so the agent’s exact move count remains unknown. All checks concern the same 8 × 8 board. Testing new layouts would be a separate experiment.
+
+## Explore locally
+
+Open `docs/index.html` in a browser. Choose any of 50 open starts or compare the shaded cells from the final screenshot with one shortest path. The search checks up, right, left and down in that order to break ties. Scrub the chart to inspect the 227 original milestone entries.
+
+The page computes routes without model weights. The final training notebook and checkpoint are unavailable, so the archived milestone cannot reproduce the final run.
