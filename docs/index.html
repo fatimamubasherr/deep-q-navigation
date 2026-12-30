@@ -1,0 +1,63 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>The Maze That Fooled My Agent · Fatima Mubasher</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 5%;background:radial-gradient(ellipse at 80% 10%,#27204c,transparent 46%),#0c1021;color:#f7f2eb;font:16px/1.65 system-ui}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav,footer{padding:24px 0}a,em,output{color:#ffcf84}small,label,nav,footer{font:12px/1.6 monospace;letter-spacing:1px;color:#c7baff}section{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;border-top:1px solid #46435c;padding:60px 0}h1,h2{font:normal clamp(44px,6vw,87px)/1 Georgia;letter-spacing:-.05em;margin:22px 0}h2{font-size:clamp(34px,4vw,56px)}p{color:#cacbdc;max-width:49ch}b{color:white}article{border-radius:22px;padding:clamp(14px,2vw,28px);background:#171930;border:1px solid #474869;box-shadow:0 30px 70px #090a192e}#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:18px 0}button{background:#333752;border:none;color:white;cursor:pointer;border-radius:30px;padding:11px 15px;font:600 13px system-ui}button:hover,button:focus-visible{outline:2px solid white}button[aria-pressed=true]{background:#c6b9ff;color:#13152a}#grid button{aspect-ratio:1;min-width:0;border-radius:15%;padding:0;font-size:clamp(13px,2vw,23px)}#grid .wall{background:repeating-linear-gradient(135deg,#101327 0 4px,#20233d 4px 5px);cursor:default;outline:none}.path{background:#7056be}.start{background:#ffcf84;color:#16172d}#grid .end{background:#ffcf84;color:#171930;cursor:default}#grid .mark{background:#45686f}#grid .mark.path{background:#7056be;box-shadow:inset 0 0 0 3px #85e2cf}input{width:100%;accent-color:#ffcf84}svg{display:block;width:100%;margin:22px 0}summary{cursor:pointer;color:#ffcf84}img{width:100%}footer{border-top:1px solid #46435c}.mint{color:#85e2cf}.purple{color:#c4afff} @media(max-width:780px){section{grid-template-columns:1fr;gap:22px;padding:32px 0}h1{font-size:14vw}nav{letter-spacing:0}#grid button{font-size:19px}}
+</style>
+<nav><b>✧ &nbsp; FATIMA MUBASHER</b><a href="#record">Run evidence ↓</a></nav>
+<section><div><small>FIELD NOTES &nbsp; / &nbsp; REINFORCEMENT LEARNING</small>
+<h1>The maze that <em>fooled</em> my agent.</h1>
+<p>I kept coming back to the top left corner. My pirate could find the treasure from other parts of the map, but put it at <b>(0, 0)</b> and suddenly the win rate felt like the wrong thing to celebrate.</p>
+<p>I wanted to know where it still got stuck. So I tested every open starting square on the same board.</p>
+<a href="#log">Read the training log ↓</a></div>
+<article><div class=row><small>01 / ROUTE LAB</small><output id=distance aria-live=polite></output></div>
+<div id=grid></div><div class=row><button id=base>Shortest path</button><button id=over>Compare screenshot</button></div>
+<p id=note></p><small>● START &nbsp; ✦ TREASURE &nbsp; ◎ VISITED &nbsp; ▧ WALL</small></article></section>
+<section id=log><div><small>02 / EARLY MILESTONE</small><h2>What did the agent <em>actually learn?</em></h2><p>A training episode could start near the treasure. The completion check gave every legal start a turn, with exploration switched off. One failure was enough to fail the whole check.</p><p>The saved notebook cuts off at epoch 226. These are its original log entries. The successful run appears separately below.</p></div>
+<article><div class=row><small class=purple>● REPORTED WIN RATE</small><small style="color:#ffcf84">● EPSILON</small></div>
+<svg viewBox="0 0 460 208" role=img aria-label="Milestone win rate and exploration probability on a scale from zero to one"><path d="M40 10H450 M40 100H450 M40 190H450" stroke="#494765"/><g fill="#d1d0e9" font-size="12"><text x="0" y="15">1.0</text><text x="0" y="105">0.5</text><text x="0" y="195">0</text></g><g id=lines fill=none stroke-width="2"></g><path id=cursor stroke="white" stroke-dasharray="3 4"/></svg>
+<label for=epoch>SCRUB THROUGH 227 LOG ENTRIES</label><input type=range id=epoch min=0 max=226 value=226><output id=stats></output><p>Epsilon controls how often the agent explores. A low value means it leans more heavily on its learned action scores.</p></article></section>
+<section id=record><div><small>03 / FINAL RUN &nbsp; · &nbsp; JUNE 2026</small><h2>Back to <em>square one.</em></h2><p>I deliberately put the troublesome corner back into training. I also used a shortest-path warm start, replayed earlier experiences and periodically synchronized a target network to stabilize the values the agent learned from.</p><p>The final run passed both checks. I’d still want to test a different maze before claiming the policy could handle a new layout.</p></div>
+<article><small>JUPYTER OUTPUT &nbsp; / &nbsp; TRANSCRIBED</small><p>Completion check result &nbsp; <b class=mint>True</b></p><hr style="border:1px solid #393954"><p>Pirate start position &nbsp; <b>(0, 0)</b><br>Pirate reached treasure &nbsp; <b class=mint>True</b></p>
+<a href="https://github.com/fatimamubasherr/deep-q-navigation/raw/refs/heads/main/cs370finalproject2SolvedReflection%20(1).docx">Download the reflection with both screenshots ↗</a>
+<p>The screenshots preserve the results. Without the final weights and action log, I can’t replay the exact decisions or measure repeated moves.</p></article></section>
+<footer>FATIMA MUBASHER &nbsp; / &nbsp; DEEP Q-NAVIGATION <a href="https://github.com/fatimamubasherr/deep-q-navigation">GitHub ↗</a></footer>
+<script>
+const logs=[[0,0,0.995],[1,0,0.99],[2,0,0.985],[3,0,0.98],[4,0,0.975],[5,0,0.97],[6,0,0.966],[7,0,0.961],[8,0,0.956],[9,0,0.951],[10,0,0.946],[11,0,0.942],[12,0,0.937],[13,0,0.932],[14,0,0.928],[15,0,0.923],[16,0,0.918],[17,0,0.914],[18,0,0.909],[19,0,0.905],[20,0,0.9],[21,0,0.896],[22,0,0.891],[23,0,0.887],[24,0,0.882],[25,0,0.878],[26,0,0.873],[27,0,0.869],[28,0,0.865],[29,0,0.86],[30,0,0.856],[31,0.25,0.852],[32,0.25,0.848],[33,0.25,0.843],[34,0.25,0.839],[35,0.25,0.835],[36,0.219,0.831],[37,0.219,0.827],[38,0.25,0.822],[39,0.25,0.818],[40,0.25,0.814],[41,0.25,0.81],[42,0.25,0.806],[43,0.25,0.802],[44,0.281,0.798],[45,0.25,0.794],[46,0.25,0.79],[47,0.219,0.786],[48,0.188,0.782],[49,0.188,0.778],[50,0.188,0.774],[51,0.219,0.771],[52,0.25,0.767],[53,0.281,0.763],[54,0.25,0.759],[55,0.219,0.755],[56,0.25,0.751],[57,0.25,0.748],[58,0.281,0.744],[59,0.25,0.74],[60,0.25,0.737],[61,0.25,0.733],[62,0.219,0.729],[63,0.219,0.726],[64,0.219,0.722],[65,0.25,0.718],[66,0.281,0.715],[67,0.281,0.711],[68,0.281,0.708],[69,0.281,0.704],[70,0.25,0.701],[71,0.25,0.697],[72,0.25,0.694],[73,0.281,0.69],[74,0.281,0.687],[75,0.281,0.683],[76,0.281,0.68],[77,0.281,0.676],[78,0.281,0.673],[79,0.281,0.67],[80,0.281,0.666],[81,0.281,0.663],[82,0.281,0.66],[83,0.25,0.656],[84,0.219,0.653],[85,0.219,0.65],[86,0.219,0.647],[87,0.25,0.643],[88,0.219,0.64],[89,0.219,0.637],[90,0.188,0.634],[91,0.188,0.631],[92,0.188,0.627],[93,0.219,0.624],[94,0.219,0.621],[95,0.219,0.618],[96,0.25,0.615],[97,0.219,0.612],[98,0.188,0.609],[99,0.188,0.606],[100,0.219,0.603],[101,0.219,0.6],[102,0.25,0.597],[103,0.25,0.594],[104,0.25,0.591],[105,0.25,0.588],[106,0.281,0.585],[107,0.281,0.582],[108,0.25,0.579],[109,0.25,0.576],[110,0.25,0.573],[111,0.281,0.57],[112,0.281,0.568],[113,0.281,0.565],[114,0.312,0.562],[115,0.312,0.559],[116,0.312,0.556],[117,0.281,0.554],[118,0.281,0.551],[119,0.25,0.548],[120,0.25,0.545],[121,0.281,0.543],[122,0.281,0.54],[123,0.281,0.537],[124,0.281,0.534],[125,0.25,0.532],[126,0.25,0.529],[127,0.25,0.526],[128,0.25,0.524],[129,0.25,0.521],[130,0.25,0.519],[131,0.25,0.516],[132,0.219,0.513],[133,0.219,0.511],[134,0.188,0.508],[135,0.188,0.506],[136,0.188,0.503],[137,0.156,0.501],[138,0.156,0.498],[139,0.156,0.496],[140,0.188,0.493],[141,0.188,0.491],[142,0.219,0.488],[143,0.188,0.486],[144,0.188,0.483],[145,0.188,0.481],[146,0.156,0.479],[147,0.156,0.476],[148,0.156,0.474],[149,0.156,0.471],[150,0.156,0.469],[151,0.188,0.467],[152,0.188,0.464],[153,0.156,0.462],[154,0.156,0.46],[155,0.156,0.458],[156,0.156,0.455],[157,0.156,0.453],[158,0.156,0.451],[159,0.156,0.448],[160,0.125,0.446],[161,0.125,0.444],[162,0.125,0.442],[163,0.125,0.44],[164,0.125,0.437],[165,0.125,0.435],[166,0.125,0.433],[167,0.156,0.431],[168,0.156,0.429],[169,0.156,0.427],[170,0.156,0.424],[171,0.156,0.422],[172,0.125,0.42],[173,0.125,0.418],[174,0.094,0.416],[175,0.094,0.414],[176,0.094,0.412],[177,0.094,0.41],[178,0.094,0.408],[179,0.125,0.406],[180,0.156,0.404],[181,0.156,0.402],[182,0.156,0.4],[183,0.125,0.398],[184,0.125,0.396],[185,0.125,0.394],[186,0.125,0.392],[187,0.156,0.39],[188,0.156,0.388],[189,0.156,0.386],[190,0.156,0.384],[191,0.156,0.382],[192,0.188,0.38],[193,0.188,0.378],[194,0.188,0.376],[195,0.188,0.374],[196,0.188,0.373],[197,0.188,0.371],[198,0.188,0.369],[199,0.156,0.367],[200,0.156,0.365],[201,0.188,0.363],[202,0.156,0.361],[203,0.156,0.36],[204,0.156,0.358],[205,0.156,0.356],[206,0.156,0.354],[207,0.156,0.353],[208,0.156,0.351],[209,0.156,0.349],[210,0.156,0.347],[211,0.125,0.346],[212,0.094,0.344],[213,0.094,0.342],[214,0.094,0.34],[215,0.125,0.339],[216,0.125,0.337],[217,0.125,0.335],[218,0.125,0.334],[219,0.094,0.332],[220,0.094,0.33],[221,0.094,0.329],[222,0.094,0.327],[223,0.125,0.325],[224,0.094,0.324],[225,0.094,0.322],[226,0.094,0.321]], by=id=>document.getElementById(id), walls=new Set([1,9,13,20,22,27,34,43,45,46,47,51,60]), visited=new Set([0,2,3,4,5,6,7,8,10,15,16,17,18,23,28,29,30,31,36,44,52,53,54,55]);
+function route(start){
+ const q=[[start]],seen=new Set([start]);
+ for(const p of q){
+  const i=p.at(-1); if(i===63)return p;
+  for(const j of [i-8,i+1,i-1,i+8]){
+   if(j<0||j>63||walls.has(j)||seen.has(j)||Math.abs(i%8-j%8)>1)continue;
+   q.push([...p,j]);seen.add(j)
+  }
+ }
+}
+let start=0;
+const cells=Array.from({length:64},(_,i)=>{
+ const b=document.createElement('button');by('grid').append(b);b.disabled=walls.has(i)||i===63;
+ b.onclick=()=>{start=i;draw(false)};return b
+});
+function draw(compare){
+ if(compare)start=0;
+ const path=route(start);
+ cells.forEach((b,i)=>{
+ const mark=compare&&visited.has(i);
+ b.className=walls.has(i)?'wall':i===63?'end':i===start?'start':(path.includes(i)?'path ':'')+(mark?'mark':'');
+ b.textContent=i===63?'✦':i===start?'●':mark?'◎':path.includes(i)?'·':'';
+ b.setAttribute('aria-label', [Math.floor(i/8),i%8].join(', ')+(b.disabled?i===63?' treasure':' wall':i===start?' start':path.includes(i)?' shortest route':' open')+(mark?' visited':''))
+ });
+ by('base').setAttribute('aria-pressed',!compare);by('over').setAttribute('aria-pressed',compare);
+ by('distance').textContent='('+Math.floor(start/8)+', '+start%8+') · '+(path.length-1)+' moves';
+ by('note').textContent=compare?'The 24 shaded squares in the final screenshot match one shortest path before the goal. A still image cannot reveal repeated visits. Select any open tile to try a new start.':'Choose any open tile. Purple shows one shortest route calculated by breadth-first search, independent of the trained agent.'
+}
+by('base').onclick=()=>draw(false);by('over').onclick=()=>draw(true);draw(false);
+for(const k of [1,2]){
+ const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+ line.setAttribute('stroke',k===1?'#c4afff':'#ffcf84');line.setAttribute('points',logs.map(r=>[40+410*r[0]/226,190-180*r[k]].join(',')).join(' '));by('lines').append(line)
+}
+function readLog(){
+ const [e,w,eps]=logs[by('epoch').value];by('stats').textContent='Epoch '+e+' · Wins '+(w*100).toFixed(1)+'% · ε '+eps.toFixed(3);
+ by('cursor').setAttribute('d','M'+(40+410*e/226)+' 10v180')
+}
+by('epoch').oninput=readLog;readLog()
+</script></html>
